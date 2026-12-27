@@ -1,8 +1,8 @@
 class Clamshellctl < Formula
   desc "Keep a MacBook running with its lid closed on AC power"
   homepage "https://github.com/ant2012/clamshellctl"
-  url "https://github.com/ant2012/clamshellctl/archive/refs/tags/v0.2.0.tar.gz"
-  sha256 "8e721607da0f06d90fa1a432751dfaf9273cd7457b75a579567544815aad8466"
+  url "https://github.com/ant2012/clamshellctl/archive/refs/tags/v0.2.1.tar.gz"
+  sha256 "04c44aaaeecbb4312568ac9e84549fa62a358bb2bf52d237c6a213e1fca64c85"
   license "MIT"
 
   depends_on arch: :arm64
@@ -18,11 +18,11 @@ class Clamshellctl < Formula
   def caveats
     <<~EOS
       To start the daemon, or to update it after an upgrade, run:
-        sudo #{opt_bin}/clamshellctl enable
+        sudo clamshellctl enable
 
       Before uninstalling, stop it and remove its files:
-        sudo #{opt_bin}/clamshellctl disable
-        sudo rm /usr/local/bin/clamshellctl /Library/PrivilegedHelperTools/clamshellctl
+        sudo clamshellctl disable
+        sudo rm /Library/PrivilegedHelperTools/clamshellctl
     EOS
   end
 

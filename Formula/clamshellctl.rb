@@ -1,8 +1,8 @@
 class Clamshellctl < Formula
   desc "Keep a MacBook running with its lid closed on AC power"
   homepage "https://github.com/ant2012/clamshellctl"
-  url "https://github.com/ant2012/clamshellctl/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "c1cc79265a8e4592d52b4015967a5abc4f3d69653c9c128290c76394e968e9c2"
+  url "https://github.com/ant2012/clamshellctl/archive/refs/tags/v0.2.0.tar.gz"
+  sha256 "8e721607da0f06d90fa1a432751dfaf9273cd7457b75a579567544815aad8466"
   license "MIT"
 
   depends_on arch: :arm64
@@ -27,6 +27,7 @@ class Clamshellctl < Formula
   end
 
   test do
+    assert_equal version.to_s, shell_output("#{bin}/clamshellctl --version").strip
     assert_match "Sleep:", shell_output("#{bin}/clamshellctl status")
   end
 end
